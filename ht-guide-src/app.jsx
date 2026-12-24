@@ -365,7 +365,7 @@ const App = () => {
         <DisclaimerSection lang={lang} />
         <ReferencesSection lang={lang} />
         <p className="mt-6 text-center text-[11px] text-slate-500 dark:text-slate-400">
-          <button onClick={() => setShowChangelog(true)} className="underline">{APP_VERSION}</button> · {L('สำหรับบุคลากรทางการแพทย์', 'For healthcare professionals')}
+          {L('สำหรับบุคลากรทางการแพทย์', 'For healthcare professionals')}
         </p>
       </div>
 
