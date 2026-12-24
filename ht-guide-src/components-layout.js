@@ -9,6 +9,7 @@ const changelogData = [
     titleTh: 'หน้าตาเหมือนแอปอื่นใน MED Library',
     features: [
       'Page and dark mode colours now match the other apps. No clinical content changed.',
+      'The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.',
     ],
     bugs: [],
   },
