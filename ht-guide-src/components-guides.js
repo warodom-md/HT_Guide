@@ -128,6 +128,30 @@ const GuideBody = ({ id, lang }) => {
                 <p className="text-xs text-rose-800 dark:text-rose-300">{t.neverHarmRule}</p>
               </div>
             </Fold>
+
+            <Fold id="start-compare" tone="violet" icon={CompareIcon} title={lang === 'th' ? 'เทียบแนวทางไทยกับต่างประเทศ' : 'Thai guideline compared with ESC and AHA/ACC'}>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">{lang === 'th' ? 'แอปนี้ใช้แนวทางไทย 2567 ส่วนอีกสองแนวทางแสดงไว้เพื่อเปรียบเทียบ หน่วย มม.ปรอท' : 'This app follows the Thai 2024 guideline. The other two are shown for comparison. BP in mmHg.'}</p>
+              <div className="space-y-3" data-guideline-compare>
+                {g.startingGuide.compare.map((row, i) => (
+                  <div key={i} className="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                    <h4 className="px-3 py-2 text-sm font-bold text-slate-900 dark:text-white bg-slate-50 dark:bg-slate-800">{lang === 'th' ? row.topicTh : row.topicEn}</h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-700">
+                      {[['thai', lang === 'th' ? 'ไทย 2567 (แอปนี้)' : 'Thai 2024 (this app)'], ['esc', 'ESC 2024'], ['aha', 'AHA/ACC 2025']].map(([k, name]) => (
+                        <div key={k} className={`p-3 ${k === 'thai' ? 'bg-teal-50 dark:bg-teal-950/40' : ''}`}>
+                          <span className={`block text-xs font-bold ${k === 'thai' ? 'text-teal-800 dark:text-teal-300' : 'text-slate-500 dark:text-slate-400'}`}>{name}</span>
+                          <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">{lang === 'th' ? row[k][1] : row[k][0]}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <ul className="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+                {[SOURCES.cpgEn, SOURCES.esc, SOURCES.aha, SOURCES.compare].map((s) => (
+                  <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2">{s.en}</a></li>
+                ))}
+              </ul>
+            </Fold>
           </div>
   );
   if (id === 'secondary') return (

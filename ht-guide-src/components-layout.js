@@ -10,6 +10,7 @@ const changelogData = [
     features: [
       'Page and dark mode colours now match the other apps. No clinical content changed.',
       'The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.',
+      'Start & targets: new block that sets the Thai 2024 guideline beside ESC 2024 and AHA/ACC 2025 (thresholds, risk score, first treatment, targets).',
     ],
     bugs: [],
   },
@@ -139,6 +140,9 @@ const DisclaimerSection = ({ lang }) => (
 const REFERENCES = [
   { key: 'cpg', cite: SOURCES.cpg.en, url: SOURCES.cpg.url, usedForEn: 'All guideline content: classification, targets, drug strategy, secondary and resistant HT, crises, comorbidities, CPG grades. Tables and pages refer to this Thai edition (printed page numbers).', usedForTh: 'เนื้อหาตามแนวทางทั้งหมด: การจำแนกความดัน เป้าหมาย กลยุทธ์การใช้ยา ความดันทุติยภูมิและดื้อยา ภาวะวิกฤต โรคร่วม และระดับคำแนะนำ (ตารางและหน้าอ้างอิงฉบับภาษาไทย เลขหน้าตามที่พิมพ์)' },
   { key: 'cpgEn', cite: SOURCES.cpgEn.en, url: SOURCES.cpgEn.url, usedForEn: 'English wording of the same guideline, checked against the Thai edition.', usedForTh: 'ฉบับภาษาอังกฤษของแนวทางเดียวกัน ใช้ตรวจทานกับฉบับภาษาไทย' },
+  { key: 'esc', cite: SOURCES.esc.en, url: SOURCES.esc.url, usedForEn: 'ESC column of the guideline comparison.', usedForTh: 'คอลัมน์ ESC ในตารางเทียบแนวทาง' },
+  { key: 'aha', cite: SOURCES.aha.en, url: SOURCES.aha.url, usedForEn: 'AHA/ACC column of the guideline comparison.', usedForTh: 'คอลัมน์ AHA/ACC ในตารางเทียบแนวทาง' },
+  { key: 'compare', cite: SOURCES.compare.en, url: SOURCES.compare.url, usedForEn: 'Peer-reviewed comparison from which the ESC and AHA/ACC columns were read.', usedForTh: 'บทความเปรียบเทียบที่ใช้อ่านข้อมูลคอลัมน์ ESC และ AHA/ACC' },
   { key: 'nlem', cite: SOURCES.nlem.en, url: SOURCES.nlem.url, usedForEn: 'NLEM status (b / s / ex) and its conditions for each drug.', usedForTh: 'สถานะในบัญชียาหลัก (b / s / ex) และเงื่อนไขของยาแต่ละตัว' },
   { key: 'dailymed', cite: SOURCES.dailymed.en, url: SOURCES.dailymed.url, usedForEn: 'Doses, kidney dosing and tablet descriptions for drug pictures; each drug links its own label in the detail view.', usedForTh: 'ขนาดยา การปรับยาตามไต และคำบรรยายลักษณะเม็ดยาสำหรับภาพยา (หน้ารายละเอียดยาแต่ละตัวมีลิงก์ฉลากของยานั้น)' },
   { key: 'ema', cite: 'European Medicines Agency. Product information: Micardis, Twynsta.', url: 'https://www.ema.europa.eu/en/medicines', usedForEn: 'Doses and tablet descriptions for telmisartan (Micardis) and telmisartan/amlodipine (Twynsta).', usedForTh: 'ขนาดยาและคำบรรยายลักษณะเม็ดยาของ telmisartan (Micardis) และ telmisartan/amlodipine (Twynsta)' },
