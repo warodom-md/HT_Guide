@@ -3,6 +3,16 @@
 // Newest first. The header badge reads changelogData[0].version. One entry per day.
 const changelogData = [
   {
+    version: 'v1.4.1',
+    date: 'December 24, 2026',
+    titleEn: 'Same look as the other MED Library apps',
+    titleTh: 'หน้าตาเหมือนแอปอื่นใน MED Library',
+    features: [
+      'Page and dark mode colours now match the other apps. No clinical content changed.',
+    ],
+    bugs: [],
+  },
+  {
     version: 'v1.4.0',
     date: 'October 27, 2026',
     titleEn: 'Bronchodilator Guide layout; checked against the Thai CPG 2567 and NLEM 2569',
