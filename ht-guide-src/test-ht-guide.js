@@ -128,7 +128,7 @@ async function browserChecks() {
     })()`));
     check('version badge shows the newest changelog version', (await evaluate(`(document.querySelector('[data-version-badge]')||{}).textContent`)) === (await evaluate('APP_VERSION')));
     check('7 guide buttons, each for phone and wide screens', (await evaluate(`document.querySelectorAll('[data-guide]').length`)) === 14);
-    check('References: collapsed at the bottom, opens to 13 numbered items', await evaluate(`(async () => {
+    check('References: collapsed at the bottom, opens to 16 numbered items', await evaluate(`(async () => {
       const sec = document.querySelector('[data-references]');
       if (!sec || document.querySelector('[data-refs-list]')) return false;
       const last = [...document.querySelectorAll('#ht-list-page > *')].pop();
@@ -136,8 +136,9 @@ async function browserChecks() {
       await new Promise(r => setTimeout(r, 200));
       const n = document.querySelectorAll('[data-refs-list] ol > li').length;
       sec.querySelector('[data-refs-toggle]').click();
-      return n === 13 && sec.compareDocumentPosition(document.querySelector('[data-drug-grid]')) & Node.DOCUMENT_POSITION_PRECEDING;
+      return n === 16 && sec.compareDocumentPosition(document.querySelector('[data-drug-grid]')) & Node.DOCUMENT_POSITION_PRECEDING;
     })()`));
+    check('guideline comparison: every row has Thai, ESC and AHA text in both languages', await evaluate(`guidelinesData.startingGuide.compare.length === 8 && guidelinesData.startingGuide.compare.every(r => r.topicEn && r.topicTh && [r.thai, r.esc, r.aha].every(c => c.length === 2 && c[0] && c[1]))`));
     check('1st-line filter excludes ARNI', await evaluate(`(async () => {
       const b = document.querySelector('[data-clinical="firstLine"]'); b.click();
       await new Promise(r => setTimeout(r, 200));
