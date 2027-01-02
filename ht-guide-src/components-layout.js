@@ -2,7 +2,8 @@
 
 // Newest first. The header badge reads changelogData[0].version. One entry per day.
 const changelogData = [
-  {
+  {version:"v1.4.2",date:"January 1, 2027",titleEn:"Title header colour",titleTh:"สีหัวข้อแอป",features:["The title header now has a soft colour for the app’s topic."],bugs:[]},
+{
     version: 'v1.4.1',
     date: 'December 24, 2026',
     titleEn: 'Same look as the other MED Library apps',
